@@ -155,6 +155,21 @@ schemas, and treat the summary below as a guide. They cover:
   `attach_user_list_to_ad_group` / `detach_user_list_from_ad_group`. Upload
   members as raw email/phone/address; the action hashes them; matching runs in
   the background and the list isn't targetable until it completes.
+- **Ad assets (sitelinks, callouts, structured snippets, calls, images):**
+  `list_ad_assets` lists assets and their links at account, campaign or ad-group
+  level; `link_ad_asset` links an existing asset to the account, a campaign or
+  an ad group (and undoes `remove_ad_asset`); `update_ad_asset` edits a shared
+  asset everywhere it is linked; `pause_ad_asset` / `enable_ad_asset` pause or
+  enable a link without changing the asset; `remove_ad_asset` removes the link
+  at one level and leaves the asset and its other links intact. Find ids with
+  `list_ad_assets` and use the `level` the schema asks for.
+- **Offline conversions:** `upload_offline_conversions` uploads offline (click)
+  conversions to an 'Import from clicks' conversion action, matching by click id
+  (gclid/gbraid/wbraid) and/or raw email, phone or address, which the action
+  hashes. It is asynchronous: poll `get_offline_conversion_upload_status` with
+  the returned `request_id` after 30 minutes, then at most every 15 minutes.
+  Set `order_id` so repeat uploads do not double-count, and confirm the
+  conversion action id and values before uploading.
 
 Budget mechanics:
 
