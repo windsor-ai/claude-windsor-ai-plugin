@@ -1,11 +1,11 @@
 ---
 name: local-business-insights
-description: "Report on local businesses and multi-location brands through Windsor.ai: Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and food orders per location; the search keywords that find each location; review volume, star ratings, unanswered reviews and reply time; and the Instagram, TikTok, Facebook Page and YouTube results of the same business. Use for \"how are my locations doing\", \"which branch gets the most calls\", \"what do people search to find us\", \"how many reviews have no reply\", \"did our rating drop\" or a weekly or monthly location report. Read-only."
+description: "Report on local businesses and multi-location brands through Windsor.ai: Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and food orders per location; the search keywords that find each location; review volume, star ratings, unanswered reviews and reply time; the Instagram, TikTok, Facebook Page and YouTube results of the same business; and its ads, Search Console, Google Analytics 4, call tracking, Trustpilot and Square data next to them. Use for \"how are my locations doing\", \"which branch gets the most calls\", \"what do people search to find us\", \"how many reviews have no reply\", \"did our rating drop\" or a weekly or monthly location report. Read-only."
 ---
 
 # Local business insights
 
-Read Google Business Profile and social data through Windsor.ai and turn it into a report per location. This skill only reads. Review replies follow /review-replies, posts follow /social-media-publish and listing changes follow /google-business-profile.
+Read Google Business Profile, ads, search, website and social data through Windsor.ai and turn it into a report per location. This skill only reads. Review replies follow /review-replies, posts follow /social-media-publish and listing changes follow /google-business-profile. Campaign changes follow /google-ads, /facebook-ads and /tiktok-ads.
 
 ## Resolve scope and time
 - Call `get_connectors`. Each `google_my_business` account id is one location. Use the location-to-social-account mapping agreed in /local-business-get-started; otherwise ask, or report Google Business Profile per location and social per account.
@@ -30,8 +30,15 @@ Read Google Business Profile and social data through Windsor.ai and turn it into
 - Group low ratings (1 and 2 stars) by the complaint the reviewers repeat, described in plain words. Quote at most a few words per review and leave out reviewer names.
 
 ## Social accounts of the business
-- For Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages and Threads, follow /social-media-insights and the platform skills (/instagram, /tiktok-organic, /facebook-organic, /youtube, /linkedin-pages, /threads) for fields and limits.
+- For Instagram, TikTok, Facebook Pages and YouTube, follow /social-media-insights and the platform skills (/instagram, /tiktok-organic, /facebook-organic, /youtube) for fields and limits.
 - Put social results next to the location's actions by week when the user asks what drove calls or visits. A week with more posts and more calls shows the two moved together; it does not show that the posts caused the calls. Say so.
+
+## Ads, search and website of the business
+- Ads: read spend, clicks and results as /google-ads, /facebook-ads and /tiktok-ads describe; Nextdoor Ads (`nextdoor`) has no own skill, so take its fields from `get_fields`. Tie a campaign to a location only when its name, its targeting or the user says so; otherwise report it for the whole business. Never add amounts across currencies.
+- Google Search Console (`searchconsole`): follow /google-search-console. For one location, filter on that location's page on the website. These are website clicks from Google Search, a different count from the Google Business Profile `website_clicks`.
+- Google Analytics 4 (`googleanalytics4`): follow /google-analytics-4 for sessions and key events on the location pages.
+- CallRail (`callrail`), Trustpilot (`trustpilot`) and Square (`square`): read the field ids from `get_fields`; these three are read-only. CallRail counts calls to tracking numbers and Google Business Profile counts taps on the call button, so never add the two. Keep Trustpilot ratings apart from Google ratings.
+- Spend and calls that move in the same weeks do not show that the ads caused the calls. Say so.
 
 ## Accuracy guardrails
 - Never add reach, views or unique counts across platforms; each platform counts them differently.
@@ -42,4 +49,4 @@ Read Google Business Profile and social data through Windsor.ai and turn it into
 Lead with the answer, then the location, the date range and the numbers behind it, with one table per question. Keep raw JSON out of the answer unless the user asks for it.
 
 ## Out of scope on this server
-Search Console queries and clicks, Google Analytics 4, ad spend (TikTok Ads, Google Ads, Meta Ads), call tracking and review sites other than Google are not available on this server; point the user to the main Windsor.ai plugin or connector.
+LinkedIn, Threads, CRM, e-commerce platforms, other ad platforms and review sites other than Google and Trustpilot are not available on this server; point the user to the main Windsor.ai plugin or connector.
