@@ -1,8 +1,8 @@
 # Windsor.ai for Local Business
 
-Report on and manage the online presence of a local business, or of every location a brand or agency runs, from Claude through [Windsor.ai](https://windsor.ai). It reads Google Business Profile views, calls, direction requests, website clicks, search keywords and reviews per location. It also puts the business's Instagram, TikTok, Facebook Page, YouTube, LinkedIn Page and Threads results in the same report.
+Report on and manage the online presence of a local business, or of every location a brand or agency runs, from Claude through [Windsor.ai](https://windsor.ai). It reads Google Business Profile views, calls, direction requests, website clicks, search keywords and reviews per location. It puts the business's ads, website and social results in the same report: Google Ads, Meta Ads, TikTok Ads, Nextdoor Ads, Google Search Console, Google Analytics 4, CallRail, Trustpilot, Square, Instagram, TikTok, Facebook Pages and YouTube.
 
-For ads, Search Console, analytics, call tracking and the other 350+ Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). This plugin uses the same server as the [Windsor.ai for Social Media plugin](https://github.com/windsor-ai/claude-windsor-social-media-plugin), so install one or the other: with both, Claude sees two copies of the same tools.
+For LinkedIn, Threads, CRM, e-commerce and the other Windsor.ai sources, use the main [Windsor.ai plugin](https://github.com/windsor-ai/claude-windsor-ai-plugin). Install one or the other: with both, Claude sees two sets of tools for the same accounts.
 
 > This repository is generated from the main plugin repository by `scripts/build_vertical.py` there. Fix shared skills and commands in the main repository and rebuild; edit only the files under `verticals/local-business/` there for anything specific to this plugin.
 
@@ -15,9 +15,12 @@ For ads, Search Console, analytics, call tracking and the other 350+ Windsor.ai 
 - **Keep the listing current:** opening hours, holiday hours, temporary closure, description, website, phone numbers, categories, attributes, services, service area and photos
 - **Posts:** local posts with a call-to-action button on Google Business Profile, posts and Reels on Instagram and Facebook Pages, video posts on TikTok and video uploads on YouTube
 - **Answer comments after you approve:** reply to, hide or delete Instagram and TikTok comments, reply to or hide Facebook Page comments, and reply to or moderate YouTube comments
-- **Social results:** reach, views, engagement, follower change and the best posts of the business's Instagram, TikTok, Facebook Page, YouTube, LinkedIn Page and Threads accounts, next to the location's Google Business Profile numbers
+- **Social results:** reach, views, engagement, follower change and the best posts of the business's Instagram, TikTok, Facebook Page and YouTube accounts, next to the location's Google Business Profile numbers
+- **Ads:** spend, clicks and results from Google Ads, Meta Ads and TikTok Ads, and spend and clicks from Nextdoor Ads
+- **Change ads after you approve:** create, edit, pause or enable campaigns, ad groups or ad sets, and ads on Google Ads, Meta Ads and TikTok Ads, and set budgets, bids and targeting. New campaigns are created paused unless you ask otherwise
+- **Website and calls:** Google Search Console clicks and queries, Google Analytics 4 sessions, CallRail calls, Trustpilot reviews and Square sales (read-only)
 
-Claude shows every review reply, post and listing change and waits for your yes before it runs. Replies and posts are public as soon as they run, except a scheduled Facebook Page post and a YouTube video, which gets the privacy status you choose (private by default) and an optional publish time. Some listing changes, such as a new address, can send a location back into Google's verification; Claude says so before it asks. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
+Claude shows every review reply, post, listing change and campaign change and waits for your yes before it runs. Replies and posts are public as soon as they run, except a scheduled Facebook Page post and a YouTube video, which gets the privacy status you choose (private by default) and an optional publish time. Some listing changes, such as a new address, can send a location back into Google's verification; Claude says so before it asks. The current write actions per platform are listed in the [Windsor.ai documentation](https://windsor.ai/documentation/windsor-mcp/write-actions/).
 
 ## Installation
 
@@ -43,11 +46,11 @@ After installing, run `/mcp`, select `windsor-local-business` and sign in with y
 
 | Command | Description |
 |---------|-------------|
-| `/local-report` | Views, calls, direction requests, website clicks, search keywords and reviews per location for the last 30 days, with the business's social results |
+| `/local-report` | Views, calls, direction requests, website clicks, search keywords and reviews per location for the last 30 days, with the business's social results, and ad spend and Search Console clicks where connected |
 | `/review-replies` | Google reviews without an owner reply, with drafted replies, published after you approve |
 | `/social-report` | Reach, engagement, follower change and the three best posts per platform for the last 30 days |
 | `/publish-post` | Draft one post, adapt it per platform and publish it after you approve every version |
-| `/comment-inbox` | Instagram, TikTok, YouTube, Facebook Page and LinkedIn Page comments and Threads replies with no answer from the account, with drafted replies, posted or hidden after you approve |
+| `/comment-inbox` | Instagram, TikTok, YouTube and Facebook Page comments with no answer from the account, with drafted replies, posted or hidden after you approve |
 
 ## Skills
 
@@ -59,18 +62,19 @@ Claude loads these automatically when a request matches, or you can call them by
 | `/local-business-insights` | Location reports, comparisons, search keywords, reviews and ratings |
 | `/google-business-profile` | Google Business Profile fields, listing changes and their limits |
 | `/social-media-publish` | Local posts and social posts |
-| `/social-media-engage` | Google reviews, Instagram, TikTok, YouTube, Facebook Page and LinkedIn Page comments, and Threads replies |
+| `/social-media-engage` | Google reviews, and Instagram, TikTok, YouTube and Facebook Page comments |
 | `/social-media-insights` | Social reports across platforms |
 | `/instagram`, `/tiktok-organic`, `/facebook-organic`, `/youtube` | Platform-specific fields, actions and limits |
-| `/linkedin-pages`, `/threads` | LinkedIn Page and Threads fields, posts, comments and replies, for businesses that also post there |
+| `/google-ads`, `/facebook-ads`, `/tiktok-ads` | Ad reports and campaign, budget, bid and targeting changes |
+| `/google-search-console`, `/google-analytics-4` | Website clicks and queries from Google Search, sessions and key events |
 
 ## Agent
 
-- **Local Business Analyst** handles multi-step work: why calls or direction requests fell at one location, how locations compare, what customers search to find each one, what low-rated reviews have in common, or a monthly review across every location. It proposes review replies, posts and listing changes; you confirm them in the main conversation. Read-only: it cannot call write tools.
+- **Local Business Analyst** handles multi-step work: why calls or direction requests fell at one location, how locations compare, what customers search to find each one, what low-rated reviews have in common, or a monthly review across every location. It proposes review replies, posts, listing changes and campaign changes; you confirm them in the main conversation. Read-only: it cannot call write tools.
 
 ## Supported Platforms
 
-Google Business Profile · Instagram (Business and Creator accounts) · TikTok · Facebook Pages · YouTube · LinkedIn Pages · Threads
+Google Business Profile · Google Ads · Meta Ads · TikTok Ads · Nextdoor Ads · Google Search Console · Google Analytics 4 · Instagram (Business and Creator accounts) · TikTok · Facebook Pages · YouTube · CallRail · Trustpilot · Square
 
 ## Examples
 
@@ -87,6 +91,8 @@ Google Business Profile · Instagram (Business and Creator accounts) · TikTok �
 
 > Set holiday hours for all locations: closed on 25 and 26 December, 10:00 to 14:00 on 31 December
 
+> Put last month's Google Ads spend next to the calls and direction requests of each location
+
 > Did the weeks with more Instagram posts have more calls at the downtown location?
 ```
 
@@ -100,9 +106,9 @@ Google Business Profile · Instagram (Business and Creator accounts) · TikTok �
 
 ## Privacy
 
-The plugin contains no hooks and no local code. Claude sends requests to Windsor.ai's MCP server at `mcp.windsor.ai/social_media/`, which reads data from and makes approved changes to the accounts you have connected in Windsor.ai. Windsor.ai processes these requests under its [Privacy Statement](https://windsor.ai/privacy-statement/).
+The plugin contains no hooks and no local code. Claude sends requests to Windsor.ai's MCP server at `mcp.windsor.ai/local/`, which reads data from and makes approved changes to the accounts you have connected in Windsor.ai. Windsor.ai processes these requests under its [Privacy Statement](https://windsor.ai/privacy-statement/).
 
-Windsor.ai is an independent product and is not affiliated with or endorsed by Google, Meta, TikTok or YouTube.
+Windsor.ai is an independent product and is not affiliated with or endorsed by Google, Meta, TikTok, YouTube, Nextdoor, CallRail, Trustpilot or Square.
 
 ## Links
 

@@ -1,10 +1,10 @@
 {
   "name": "windsor-local-business",
   "displayName": "Windsor.ai for Local Business",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": "https://github.com/windsor-ai/claude-windsor-local-business-plugin",
-  "description": "Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and the search keywords that find each location, with reviews, ratings and reply rates. Answer Google reviews, publish local posts and keep hours, holiday hours, services and photos current after you approve. Add Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages and Threads results to the same location report, publish posts and videos there, and answer their comments.",
-  "marketplaceDescription": "Windsor.ai for Local Business: Google Business Profile calls, directions, reviews and listing updates, with Instagram, TikTok, Facebook Pages and YouTube, per location in Claude.",
+  "description": "Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings, search keywords and reviews per location. Read Google Ads, Meta Ads, TikTok Ads, Nextdoor Ads, Google Search Console, Google Analytics 4, CallRail, Trustpilot and Square next to them. Answer Google reviews, publish local posts, and keep hours, services and photos current after you approve. Publish on Instagram, TikTok, Facebook Pages and YouTube, answer comments there, and create, pause or change Google Ads, Meta Ads and TikTok Ads campaigns and budgets.",
+  "marketplaceDescription": "Windsor.ai for Local Business: Google Business Profile calls, directions, reviews and listing updates, with ads, Search Console, GA4 and social results, per location in Claude.",
   "keywords": [
     "local-business",
     "local-seo",
@@ -15,6 +15,11 @@
     "reputation-management",
     "multi-location",
     "local-posts",
+    "google-ads",
+    "meta-ads",
+    "tiktok-ads",
+    "search-console",
+    "call-tracking",
     "instagram",
     "tiktok",
     "facebook-pages",
@@ -24,8 +29,8 @@
   ],
   "mcp": {
     "server": "windsor-local-business",
-    "url": "https://mcp.windsor.ai/social_media/",
-    "description": "Windsor.ai for Local Business: Google Business Profile, Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages and Threads data, review replies, posts, comments and listing updates"
+    "url": "https://mcp.windsor.ai/local/",
+    "description": "Windsor.ai for Local Business: Google Business Profile, Google Ads, Meta Ads, TikTok Ads, Nextdoor Ads, Google Search Console, Google Analytics 4, Instagram, TikTok, Facebook Pages, YouTube, CallRail, Trustpilot and Square data and write actions"
   },
   "skills": [
     "google-business-profile",
@@ -36,8 +41,11 @@
     "social-media-insights",
     "social-media-publish",
     "social-media-engage",
-    "linkedin-pages",
-    "threads"
+    "google-search-console",
+    "google-analytics-4",
+    "google-ads",
+    "facebook-ads",
+    "tiktok-ads"
   ],
   "commands": [
     "review-replies",
@@ -47,8 +55,44 @@
   ],
   "agents": [],
   "replacements": {
+    "## Threads replies\n1. Read replies with get_data on `threads`: `reply_id`, `reply_text`, `reply_username`, `reply_timestamp`, `reply_to_id`, `reply_root_post_id` and `reply_has_replies`. The account's own replies carry its username (`profile_username`). A reply with `reply_has_replies` false has no answer yet. If the read returns only the account's own replies, say that other people's replies are not available for this account.\n2. `create_reply` (reply_to_id, text up to 500 characters) answers a post or a reply. There is no action to hide or delete a reply; `reply_hide_status` can be read only.\n\n## LinkedIn Page comments\n1. `list_comments` (an action, read-only) returns the comments on one company page post: id, `comment_urn`, author, text, created time and `reply_count`; set `include_replies` for the first page of replies. Take `post_urn` from the post's `post_id` field in get_data, or from a `create_*_post` result.\n2. Actions (check list_actions for the current schema): `create_comment` (post_urn, message up to 1,250 characters; a new comment as the organization), `reply_to_comment` (post_urn, `comment_urn` from list_comments, message up to 1,250 characters) and `delete_comment` (post_urn, the comment id or URN, and `parent_comment_urn` for a reply; only the organization's own comments, permanent). There is no action to hide other people's comments.\n\n": "",
+    "8. **LinkedIn Pages:** call `get_data` on `linkedin_organic` for the page's posts over a wider post window than the comment window (`last_365d` by default, or the user's wider range; `post_id` and the post date), because new comments can arrive on older posts, and add `share_comment_count` to skip posts with no comments; say how far back posts were covered. Then run the read-only `list_comments` action for each remaining post with its `post_id` as `post_urn`, `limit` 100 and `include_replies` set. Keep top-level comments whose `created_time` is in the requested window and drop comments written by the organization. `list_comments` returns at most 100 top-level comments and only the first page of replies on each: if a post returns 100 comments, say that older comments on it may be missing. A comment is unanswered when its `reply_count` is 0, or when every reply was returned (as many replies as `reply_count`) and none comes from the organization. If not every reply was returned and none of those returned comes from the organization, list the comment separately as \"has replies, check on LinkedIn\" instead of drafting a reply. Say how many posts were checked.\n": "",
+    "4. **Threads:** call `get_data` on `threads` with `reply_id`, `reply_text`, `reply_username`, `reply_timestamp`, `reply_to_id`, `reply_root_post_id` and `reply_has_replies` for the same post range as the Instagram read (`last_365d`), keeping replies whose `reply_timestamp` is in the requested window, and read `profile_username` in a separate call. Drop the account's own replies. A reply is answered when an own reply has `reply_to_id` equal to its `reply_id`; a reply with `reply_has_replies` false is certainly unanswered. If the read returns only the account's own replies, say that other people's replies are not available for this account and skip Threads.\n": "",
+    "- **LinkedIn Pages:** `create_post` (commentary up to 3,000 characters, a link, or both; a link needs `link_title`, because LinkedIn does not fetch the page title) and `create_image_post` (an https image URL, or an `image_urn` from `upload_image`, plus optional commentary).\n": "",
+    "(Threads 500, Google Business Profile 1,500, Instagram and TikTok 2,200, LinkedIn 3,000, YouTube title 100 and description 5,000), give LinkedIn a `link_title` when there is a link, and drop": "(Google Business Profile 1,500, Instagram and TikTok 2,200, YouTube title 100 and description 5,000), and drop",
+    "- **Threads:** `create_text_post` (text up to 500 characters) and `create_image_post` (a public JPEG or PNG URL plus optional text up to 500 characters).\n": "",
+    "(Threads 500 characters, Google Business Profile 1,500, Instagram and TikTok 2,200, LinkedIn 3,000 with a `link_title` for links, YouTube": "(Google Business Profile 1,500 characters, Instagram and TikTok 2,200, YouTube",
+    "`reply_to_comment` or `hide_comment` on Facebook Pages, and `reply_to_comment` with `post_urn` and `comment_urn` on LinkedIn Pages.": "and `reply_to_comment` or `hide_comment` on Facebook Pages.",
+    "read the replies on the account's Threads posts and answer them; list, add, reply to or delete LinkedIn company page comments; ": "",
+    "`create_post` or `create_image_post` on LinkedIn; `create_text_post` or `create_image_post` on Threads; ": "",
+    "`instagram`, `threads`, `tiktok_organic`, `youtube`, `facebook_organic` and `linkedin_organic` accounts": "`instagram`, `tiktok_organic`, `youtube` and `facebook_organic` accounts",
+    "(Threads replies at most 500 characters, TikTok replies at most 1,200, LinkedIn replies at most 1,250)": "(TikTok replies at most 1,200 characters)",
+    "Instagram, Facebook Pages, LinkedIn Pages, Threads, TikTok, YouTube, and Google Business Profile": "Instagram, Facebook Pages, TikTok, YouTube, and Google Business Profile",
+    " On Threads it selects posts by publish date; check whether reply rows follow the same rule.": "",
+    "text, link and image posts on LinkedIn company pages; text and image posts on Threads; ": "",
+    "Facebook `upload_photo` and LinkedIn `upload_image` take a file instead of a URL.": "Facebook `upload_photo` takes a file instead of a URL.",
+    "(or the platform's own rate field, such as LinkedIn's `share_engagement_rate`)": "(or the platform's own rate field)",
+    "For Instagram (images and videos), Facebook and LinkedIn (images) a local file": "For Instagram (images and videos) and Facebook (images) a local file",
+    " Threads replies and other people's LinkedIn comments cannot be hidden here.": "",
+    "Threads replies (`threads`), LinkedIn Page comments (`linkedin_organic`), ": "",
+    "Instagram, Facebook Pages, LinkedIn Pages, Threads, TikTok and YouTube": "Instagram, Facebook Pages, TikTok and YouTube",
+    "Instagram, Facebook Pages, LinkedIn Pages, Threads, TikTok, YouTube or": "Instagram, Facebook Pages, TikTok, YouTube or",
+    "YouTube, Facebook Page and LinkedIn Page comments and Threads replies": "YouTube and Facebook Page comments",
+    "For ads, analytics, CRM and other sources use /windsor-insights.": "For ads, use the google-ads, facebook-ads and tiktok-ads skills. For CRM and other sources, use the main Windsor.ai plugin or connector.",
+    "`linkedin_organic`, `threads`, `tiktok_organic`, `youtube` and": "`tiktok_organic`, `youtube` and",
+    "`linkedin_organic`, `threads`, `tiktok_organic` and `youtube`": "`tiktok_organic` and `youtube`",
+    "LinkedIn Pages (`linkedin_organic`), Threads (`threads`), ": "",
+    "facebook-organic, linkedin-pages, threads, tiktok-organic": "facebook-organic, tiktok-organic",
+    "serves all connectors, so it is never implied.": "serves several sources, so it is never implied.",
+    "`create_reply` with `reply_to_id` on Threads, ": "",
+    "which of the seven platforms are connected": "which of the five platforms are connected",
+    "10. Ask the user to approve, edit or skip": "8. Ask the user to approve, edit or skip",
+    "likes, comments, shares, saves, reposts": "likes, comments, shares, saves",
+    "9. Show the unanswered items": "7. Show the unanswered items",
+    "7. **Facebook Pages:**": "6. **Facebook Pages:**",
+    "social-media-analyst": "local-business-analyst",
     "/windsor-connect": "/local-business-get-started",
-    "use /windsor-insights.": "use the main Windsor.ai plugin or connector.",
-    "social-media-analyst": "local-business-analyst"
+    "6. **YouTube:**": "5. **YouTube:**",
+    "5. **TikTok:**": "4. **TikTok:**"
   }
 }

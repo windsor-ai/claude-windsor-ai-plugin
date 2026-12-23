@@ -1,6 +1,6 @@
 ---
 name: local-report
-description: "Location report for the last 30 days: Google Business Profile views on Search and Maps, calls, direction requests, website clicks, top search keywords, new reviews and unanswered reviews per location, with the business's Instagram, TikTok, Facebook Page and YouTube results"
+description: "Location report for the last 30 days: Google Business Profile views on Search and Maps, calls, direction requests, website clicks, top search keywords, new reviews and unanswered reviews per location, with the business's Instagram, TikTok, Facebook Page and YouTube results, and ad spend and Search Console clicks where connected"
 ---
 
 # /local-report
@@ -11,4 +11,5 @@ description: "Location report for the last 30 days: Google Business Profile view
 4. Read the reviews created in the range: count, average star rating, how many have no reply and the median reply time. Show the all-time rating and review count next to them, labelled as all-time.
 5. Show one table per location: views (Search and Maps), calls, direction requests, website clicks, each with the change against the previous period, then actions per 1,000 views. With several locations, add one comparison table with a row per location.
 6. For the social accounts of each location, run the same reads as /social-report for the connected Instagram, TikTok, Facebook Page and YouTube accounts and add their totals and three best posts under the location.
-7. End with at most three findings, each with its number, for example a location whose calls fell while views stayed level, or a run of low ratings on one topic. Offer one follow-up: reply to the unanswered reviews (/review-replies) or publish a local post (/publish-post).
+7. If Google Ads, Meta Ads, TikTok Ads or Nextdoor Ads are connected, add one table per currency with spend, clicks and the platform's own result, where it has one, for the same two periods. If Google Search Console is connected, add website clicks and impressions from Google Search. Tie either to a location only as /local-business-insights describes. Skip sources that are not connected.
+8. End with at most three findings, each with its number, for example a location whose calls fell while views stayed level, or a run of low ratings on one topic. Offer one follow-up: reply to the unanswered reviews (/review-replies) or publish a local post (/publish-post).
