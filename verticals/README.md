@@ -55,3 +55,5 @@ not ship.
 | `search-ads` | `https://mcp.windsor.ai/search_ads/` | https://github.com/windsor-ai/claude-windsor-search-ads-plugin |
 | `video` | `https://mcp.windsor.ai/video/` | https://github.com/windsor-ai/claude-windsor-video-plugin |
 | `local-business` | `https://mcp.windsor.ai/local/` | https://github.com/windsor-ai/claude-windsor-local-business-plugin |
+| `shopping` | `https://mcp.windsor.ai/shopping/` | https://github.com/windsor-ai/claude-windsor-shopping-plugin |
+| `retail-ads` | `https://mcp.windsor.ai` (main server until a retail endpoint exists) | https://github.com/windsor-ai/claude-windsor-retail-ads-plugin |
