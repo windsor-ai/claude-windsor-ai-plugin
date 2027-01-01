@@ -5,7 +5,7 @@ description: Report on YouTube channels through Windsor.ai - daily views, watch 
 
 # YouTube and video insights
 
-Read YouTube data through the Windsor.ai video server and turn it into a clear report. This server only reads: it cannot upload, edit, comment on or delete anything.
+Read YouTube data through the Windsor.ai video server and turn it into a clear report. This skill only reads. The server also has tools that change the user's own YouTube channel (`upload_video_from_url`, `update_video_details`, `reply_to_video_comment`, `moderate_video_comment`, `delete_video_comment`, `add_video_to_playlist`, `remove_video_from_playlist`). Never call one as part of a report. If the user asks for such a change, show the channel, the video or comment, and the exact new values. Show an old value only if a tool returned it; otherwise say that you cannot read it. Say that new tags replace the whole tag list, and that a rejected comment cannot be published again. Call the tool only after an explicit yes to that exact change.
 
 ## The tools on this server
 - `get_channel_performance` (source `youtube`): one row per channel and day with views, minutes watched, average view duration in seconds, likes, comments, shares, subscribers gained and lost.
@@ -13,6 +13,7 @@ Read YouTube data through the Windsor.ai video server and turn it into a clear r
 - `get_video_audience` (source `youtube`): one `breakdown` per call: `age_gender` (viewer percentages), `country`, `device` or `subscribed_status` (views and minutes watched).
 - `get_video_traffic_sources` (source `youtube`): views by traffic source (search, suggested videos, external and so on) for the channel, or for one video with `video_id`; without `video_id`, also the top details per source, such as YouTube search terms (at most 25 per source).
 - `get_video_retention` (no `source` argument): the audience retention curve of one video (`video_id`) of the user's own channel. An empty result means YouTube has no retention report for it (too few views yet, or not the user's video); say that, never report it as zero.
+- `get_video_comments` (source `youtube`): the published top-level comments posted in the range on the user's own videos, newest first, with optional `video_id` and `unanswered_only`.
 - `compare_youtube_channels` (no `source` argument): `channels`, a required list of 1 to 10 followed channels (`youtube_public` account ids, @handles or UC... channel ids), and `videos_per_channel` (1 to 50, default 10): subscribers, videos, views and each channel's newest videos published in the range. Channels that are not followed or cannot be read are named in the summary; report them as missing, not as part of a complete answer.
 - `list_connected_accounts` and `get_connect_url`: what is connected, and the link to connect more (see /video-get-started).
 
@@ -33,5 +34,5 @@ Read YouTube data through the Windsor.ai video server and turn it into a clear r
 Lead with the requested result, then the channel, the date range and the numbers behind it. Keep raw JSON out of the answer unless the user asks for it.
 
 ## Out of scope
-- Instagram, TikTok and Facebook reports, publishing or replying to comments: point the user to the Windsor.ai for Social Media plugin.
+- Instagram, TikTok and Facebook reports, posts and comments: point the user to the Windsor.ai for Social Media plugin.
 - YouTube ads: point the user to the Windsor.ai for Paid Media plugin or the main Windsor.ai plugin.

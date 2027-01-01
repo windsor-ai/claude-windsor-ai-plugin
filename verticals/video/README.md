@@ -17,7 +17,16 @@ For posting, comment replies and Instagram, TikTok and Facebook reports, use the
 
 ## What the Server's Tools Can Do
 
-Every tool of the `windsor-video` server only reads. It cannot upload, edit, comment on or delete anything on YouTube or any other platform, and it sends nothing in your name. `get_connect_url` returns a link that you open yourself to connect a channel to Windsor.ai.
+The reports in this plugin only read. The `windsor-video` server also has seven tools that change your own YouTube channel. Each of these tools tells Claude to run it only after you confirm the exact change:
+
+- `upload_video_from_url` **uploads** a video from a public URL. The video is private unless you choose another setting.
+- `update_video_details` **changes** the title, description, tags, category, privacy or scheduled publish time of a video. New tags replace the whole tag list.
+- `reply_to_video_comment` **posts** a public reply as your channel.
+- `moderate_video_comment` **holds, publishes or rejects** someone else's comment. When it rejects a comment, it can also ban the author. A rejected comment cannot be published again.
+- `delete_video_comment` **deletes** a comment that your channel posted.
+- `add_video_to_playlist` and `remove_video_from_playlist` **change** your playlists.
+
+These tools work on YouTube only. The server cannot change anything on Instagram, TikTok or Facebook. `get_connect_url` returns a link that you open yourself to connect a channel to Windsor.ai. The [write actions documentation](https://windsor.ai/documentation/mcp/write-actions/) covers all Windsor.ai connectors.
 
 ## Installation
 
@@ -55,7 +64,7 @@ After installing, run `/mcp`, select `windsor-video` and sign in with your Winds
 
 ## Agent
 
-- **Video Analyst** handles multi-step work: why views or watch time dropped, which topics and traffic sources drive growth, where viewers leave a video, how you compare with competitors. Read-only.
+- **Video Analyst** handles multi-step work: why views or watch time dropped, which topics and traffic sources drive growth, where viewers leave a video, how you compare with competitors. Read-only: it cannot call the tools that change a channel.
 
 ## Examples
 
@@ -80,7 +89,7 @@ After installing, run `/mcp`, select `windsor-video` and sign in with your Winds
 
 ## Privacy
 
-The plugin contains no hooks and no local code. Claude sends requests to Windsor.ai's video MCP server at `mcp.windsor.ai/video/`, which reads data from the channels you have connected or followed in Windsor.ai. Windsor.ai processes these requests under its [Privacy Statement](https://windsor.ai/privacy-statement/).
+The plugin contains no hooks and no local code. Claude sends requests to Windsor.ai's video MCP server at `mcp.windsor.ai/video/`, which reads data from the channels you have connected or followed in Windsor.ai and makes the changes you approve on your own YouTube channels. Windsor.ai processes these requests under its [Privacy Statement](https://windsor.ai/privacy-statement/).
 
 Windsor.ai is an independent product and is not affiliated with or endorsed by YouTube or Google.
 
