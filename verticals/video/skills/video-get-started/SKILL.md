@@ -27,3 +27,4 @@ Offer one first report and run it on a yes: views, watch time, subscribers gaine
 
 ## Hand-offs
 - Any report -> /video-insights
+- A change to the channel (upload, video details, comments, playlists) -> follow the rule for changes in /video-insights: show the exact change and call the tool only after an explicit yes

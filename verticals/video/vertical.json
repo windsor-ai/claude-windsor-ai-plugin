@@ -1,9 +1,9 @@
 {
   "name": "windsor-video",
   "displayName": "Windsor.ai for YouTube & Video",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": "https://github.com/windsor-ai/claude-windsor-video-plugin",
-  "description": "YouTube channel analytics in Claude through Windsor.ai, with tools built for video: daily views, watch time, average view duration, likes, comments, shares and subscribers gained and lost; top videos by views, watch time or engagement; audience by age, gender, country, device and subscribed status; traffic sources and the YouTube search terms behind them; the retention curve of a video; and a comparison of public competitor channels you follow. Read-only.",
+  "description": "YouTube channel analytics in Claude through Windsor.ai, with tools built for video: daily views, watch time, average view duration, likes, comments, shares and subscribers gained and lost; top videos by views, watch time or engagement; audience by age, gender, country, device and subscribed status; traffic sources and the YouTube search terms behind them; the retention curve of a video; and a comparison of public competitor channels you follow. The server also has tools that change your own YouTube channel: they upload videos, edit video details, reply to and moderate comments, delete your channel's own comments, and add videos to playlists or remove them. Claude is told to ask for your confirmation before it uses one.",
   "marketplaceDescription": "Windsor.ai for YouTube & Video: YouTube channel analytics, top videos, audience, traffic sources, retention and competitor channels in Claude.",
   "keywords": [
     "youtube",
